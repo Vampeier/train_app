@@ -13,28 +13,33 @@
 <body class="bg-slate-950 text-slate-100 min-h-full flex flex-col p-2 select-none">
 
     <!-- Header / Titel -->
-    <header class="flex justify-between items-center bg-slate-900 border border-slate-800 p-2 rounded-xl mb-2 shadow-md shrink-0">
-        <h1 class="text-xs font-bold text-white flex items-center gap-1.5">
+    <header class="flex justify-between items-center bg-slate-900 border border-slate-800 p-2 rounded-xl mb-2 shadow-md shrink-0 gap-1">
+        <h1 class="text-xs font-bold text-white flex items-center gap-1.5 truncate">
             <span class="text-amber-400 font-extrabold">»</span> NEB Kassenabrechnung
         </h1>
-        <button type="button" onclick="resetForm()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] px-2 py-1 rounded-lg transition">
-            Zurücksetzen
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="exportJSON()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-[11px] px-2 py-1 rounded-lg transition flex items-center gap-1">
+                <span>💾</span> JSON
+            </button>
+            <button type="button" onclick="resetForm()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] px-2 py-1 rounded-lg transition">
+                Zurücksetzen
+            </button>
+        </div>
     </header>
 
-    <!-- Hauptbereich -->
-    <main class="flex-1 space-y-2 max-w-4xl mx-auto w-full pb-6">
+    <!-- Hauptbereich (pb-24 sorgt dafür, dass unten genug Platz bleibt, wenn die Box aktiv ist) -->
+    <main class="flex-1 space-y-2 max-w-4xl mx-auto w-full pb-24">
         
         <!-- Steuerungs-Panel (Datum, FSV bar, Wechselgeld) -->
         <div class="bg-slate-900 border border-slate-800 p-2 rounded-xl grid grid-cols-3 gap-1.5">
             <div>
                 <label class="text-[10px] text-slate-400 block font-semibold mb-0.5 truncate">Datum:</label>
-                <input type="date" id="abrechnungsDatum" 
+                <input type="date" id="abrechnungsDatum" oninput="calculate()"
                        class="w-full bg-slate-950 border border-slate-700 text-white text-[11px] rounded px-1.5 py-1.5 focus:outline-none focus:border-blue-500 font-mono">
             </div>
             <div>
                 <label class="text-[10px] text-slate-400 block font-semibold mb-0.5 truncate">FSV bar (€):</label>
-                <input type="number" id="sollBestand" step="0.01" placeholder="0.00" oninput="calculate()"
+                <input type="number" id="sollBestand" step="0.01" placeholder="0.00" oninput="calculate()" onkeydown="handleFsvKey(event)"
                        class="w-full bg-slate-950 border border-slate-700 text-white text-[11px] rounded px-1.5 py-1.5 focus:outline-none focus:border-blue-500 font-mono">
             </div>
             <div>
@@ -79,10 +84,9 @@
         <div class="bg-slate-900 border border-slate-800 p-2 rounded-xl space-y-2">
             <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
                 <h2 class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">Verteilung</h2>
-                <div class="text-[10px] font-mono">
-                    Ist: <span id="totalIst" class="font-bold text-white">0.00 €</span> | 
-                    Diff: <span id="totalDiff" class="font-bold">0.00 €</span>
-                </div>
+                <button type="button" onclick="resetDistribution()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded transition">
+                    Manuelle Verteilung zurücksetzen
+                </button>
             </div>
 
             <!-- Tabelle für Einzahlung / Anpassung -->
@@ -90,11 +94,11 @@
                 <table class="w-full text-left font-mono text-xs">
                     <thead>
                         <tr class="text-slate-500 border-b border-slate-800 text-[10px]">
-                            <th class="pb-1.5">Stück</th>
-                            <th class="pb-1.5 text-center">Gez.</th>
-                            <th class="pb-1.5 text-center">Wechselg.</th>
-                            <th class="pb-1.5 text-center">Einzahlung (Anpassbar)</th>
-                            <th class="pb-1.5 text-right">Summe</th>
+                            <th class="pb-1">Stück</th>
+                            <th class="pb-1 text-center">Gez.</th>
+                            <th class="pb-1 text-center">Wechselg.</th>
+                            <th class="pb-1 text-center">Einzahlung (Anpassbar)</th>
+                            <th class="pb-1 text-right">Summe</th>
                         </tr>
                     </thead>
                     <tbody id="distributionTableBody" class="divide-y divide-slate-800/40">
@@ -114,10 +118,10 @@
             </div>
         </div>
 
-        <!-- Wechselgeld-Optimierung (Toleranz 12-18 Stk., gleichmäßige Restverteilung, Fokus 5€ & 10€) -->
+        <!-- Wechselgeld-Optimierung -->
         <div class="bg-slate-900 border border-slate-800 p-2.5 rounded-xl space-y-2">
-            <h2 id="optHeaderTitle" class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                <span>🪙</span> Wechselgeld-Optimierung (Ziel: 100.00 € | Toleranz 12–18 Stk.)
+            <h2 id="optHeaderTitle" class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5 leading-tight">
+                <span>🪙</span> Wechselgeld-Optimierung <br>(Ziel: 100.00 € | Toleranz 12–18 Stk.)
             </h2>
             <div class="overflow-x-auto no-scrollbar">
                 <table class="w-full text-left font-mono text-xs">
@@ -134,11 +138,49 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- Zusammenfassung Rausnehmen / Reinlegen -->
+            <div id="optimizationSummaryBox" class="bg-slate-950 border border-slate-800 p-2 rounded-lg space-y-1.5 text-[11px] font-mono">
+                <div class="flex items-start gap-1.5">
+                    <span class="text-blue-400 font-bold shrink-0">▼ Rausnehmen:</span>
+                    <span id="optTakeOutList" class="text-slate-300">Nichts (Optimal)</span>
+                </div>
+                <div class="flex items-start gap-1.5 border-t border-slate-800/80 pt-1.5">
+                    <span class="text-amber-400 font-bold shrink-0">▲ Reinlegen:</span>
+                    <span id="optPutInList" class="text-slate-300">Nichts (Optimal)</span>
+                </div>
+            </div>
         </div>
 
     </main>
 
+    <!-- Freischwebende Warnmeldung (fixed am unteren Bildschirmrand, zentriert, mit z-50 immer im Vordergrund) -->
+    <div id="shortageWarning" class="hidden fixed bottom-4 left-4 right-4 max-w-xl mx-auto bg-red-950/95 border-2 border-red-500 text-red-100 px-3 py-2.5 rounded-xl text-xs font-medium shadow-2xl backdrop-blur-md flex items-center gap-2.5 z-50 transition-all duration-300">
+        <span class="text-red-400 font-bold text-base leading-none shrink-0">⚠️</span>
+        <span id="shortageWarningText" class="leading-snug">Die gewünschte FSV-Einzahlung kann mit dem gezählten Bestand nicht vollständig erreicht werden.</span>
+    </div>
+
     <script>
+        // Zentrale Konfiguration aller Konstanten und Schwellenwerte
+        const SETTINGS = {
+            storageKey: 'neb_kassenabrechnung_data_v1',
+            defaultWalletBase: '100.00',
+            smallCoinValues: [5, 2, 1],
+            smallCoinRoundingBase: 10,
+            largeNoteValues: [50000, 20000, 10000, 5000, 2000],
+            standardCoinValues: [200, 100, 50, 20, 10],
+            smallNoteAndCoinValues: [1000, 500, 200, 100, 50, 20, 10],
+            optimization: {
+                maxVisibleNoteValue: 20000,
+                targetCoinCount: 15,
+                minCoinCount: 12,
+                maxCoinCount: 18,
+                desired5EuroNotes: 6,
+                desired10EuroNotes: 4,
+                fallbackNoteSteps: [5000, 2000, 1000, 500]
+            }
+        };
+
         const denominations = [
             { value: 50000, label: '500 €', type: 'note' },
             { value: 20000, label: '200 €', type: 'note' },
@@ -157,27 +199,102 @@
             { value: 1, label: '1 ct', type: 'coin' }
         ];
 
-        let countedCounts = {};
-        let manualDepositCounts = {};
-        let manuallyChanged = {};
+        // Zentrales State-Management für alle veränderlichen Laufzeitdaten
+        const state = {
+            countedCounts: {},
+            manualDepositCounts: {},
+            manuallyChanged: {},
+            lastCalculatedSnapshot: {}
+        };
 
-        document.getElementById('abrechnungsDatum').value = new Date().toISOString().split('T')[0];
+        // Liefert das lokale Datum im ISO-Format (YYYY-MM-DD) ohne UTC-Zeitverschiebung
+        function getLocalDate() {
+            return new Date().toLocaleDateString('sv-SE');
+        }
+
+        // LocalStorage: Aktuellen Formular- und Berechnungszustand persistent sichern
+        function saveState() {
+            const payload = {
+                datum: document.getElementById('abrechnungsDatum').value,
+                fsvBar: document.getElementById('sollBestand').value,
+                wechselgeldBasis: document.getElementById('geldbeutelBasis').value,
+                countedCounts: state.countedCounts,
+                manualDepositCounts: state.manualDepositCounts,
+                manuallyChanged: state.manuallyChanged
+            };
+            try {
+                localStorage.setItem(SETTINGS.storageKey, JSON.stringify(payload));
+            } catch (e) {
+                console.warn('LocalStorage nicht verfügbar:', e);
+            }
+        }
+
+        // LocalStorage: Gespeicherten Zustand beim Start wiederherstellen
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(SETTINGS.storageKey);
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    document.getElementById('abrechnungsDatum').value = saved.datum || getLocalDate();
+
+                    if (saved.fsvBar !== undefined) document.getElementById('sollBestand').value = saved.fsvBar;
+                    if (saved.wechselgeldBasis !== undefined) document.getElementById('geldbeutelBasis').value = saved.wechselgeldBasis;
+                    if (saved.countedCounts) state.countedCounts = saved.countedCounts;
+                    if (saved.manualDepositCounts) state.manualDepositCounts = saved.manualDepositCounts;
+                    if (saved.manuallyChanged) state.manuallyChanged = saved.manuallyChanged;
+                    return;
+                }
+            } catch (e) {
+                console.warn('Fehler beim Laden aus LocalStorage:', e);
+            }
+            document.getElementById('abrechnungsDatum').value = getLocalDate();
+        }
+
+        // JSON Export: Komplette Abrechnung inkl. Eingaben und Ergebnis als Datei herunterladen
+        function exportJSON() {
+            const datum = document.getElementById('abrechnungsDatum').value || getLocalDate();
+            const exportPayload = {
+                app: "NEB Kassenabrechnung",
+                exportiertAm: new Date().toISOString(),
+                abrechnungsDatum: datum,
+                eingaben: {
+                    fsvBarEuro: parseFloat(document.getElementById('sollBestand').value) || 0,
+                    wechselgeldZielEuro: parseFloat(document.getElementById('geldbeutelBasis').value) || 0,
+                    gezaehlteStueckzahlen: state.countedCounts,
+                    manuelleEinzahlungsAnpassungen: state.manualDepositCounts
+                },
+                ergebnis: state.lastCalculatedSnapshot
+            };
+
+            const jsonStr = JSON.stringify(exportPayload, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `neb_abrechnung_${datum}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
 
         function initUI() {
+            loadState();
+
             const notesGrid = document.getElementById('notesGrid');
             const coinsGrid = document.getElementById('coinsGrid');
             notesGrid.innerHTML = '';
             coinsGrid.innerHTML = '';
 
             denominations.forEach((d, index) => {
-                if (countedCounts[d.value] === undefined) countedCounts[d.value] = '';
+                if (state.countedCounts[d.value] === undefined) state.countedCounts[d.value] = '';
 
                 const row = document.createElement('div');
                 row.className = "flex items-center justify-between bg-slate-900 border border-slate-800/80 px-1.5 py-0.5 rounded-lg";
                 row.innerHTML = `
                     <span class="text-[11px] font-bold text-slate-300 w-12 font-mono">${d.label}</span>
-                    <input type="number" min="0" value="${countedCounts[d.value]}" placeholder="0" 
-                           data-index="${index}"
+                    <input type="number" min="0" value="${state.countedCounts[d.value]}" placeholder="0" 
+                           data-index="${index}" data-value="${d.value}"
                            oninput="updateCount(${d.value}, this.value)"
                            onkeydown="handleKey(event, ${index})"
                            class="count-input w-16 bg-slate-950 border border-slate-700 text-white font-mono text-xs rounded px-1.5 py-1 focus:outline-none focus:border-blue-500 text-center">
@@ -191,6 +308,29 @@
             });
 
             calculate();
+        }
+
+        function handleFsvKey(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const fsvCents = Math.round((parseFloat(document.getElementById('sollBestand').value) || 0) * 100);
+                const wechselgeldCents = Math.round((parseFloat(document.getElementById('geldbeutelBasis').value) || 0) * 100);
+                const sollGesamtCents = fsvCents + wechselgeldCents;
+
+                let targetDenom = denominations[denominations.length - 1];
+                for (const d of denominations) {
+                    if (sollGesamtCents >= d.value) {
+                        targetDenom = d;
+                        break;
+                    }
+                }
+
+                const targetInput = document.querySelector(`.count-input[data-value="${targetDenom.value}"]`);
+                if (targetInput) {
+                    targetInput.focus();
+                    targetInput.select();
+                }
+            }
         }
 
         function handleKey(event, currentIndex) {
@@ -208,73 +348,84 @@
         }
 
         function updateCount(val, countStr) {
-            countedCounts[val] = countStr;
-            delete manualDepositCounts[val];
-            delete manuallyChanged[val];
+            state.countedCounts[val] = countStr;
+            delete state.manualDepositCounts[val];
+            delete state.manuallyChanged[val];
             calculate();
         }
 
         function changeDepositCount(val, delta) {
-            if (manualDepositCounts[val] === undefined) {
-                const autoDist = computeAutomaticDistribution();
-                manualDepositCounts[val] = autoDist[val] || 0;
+            const fsvCents = Math.round((parseFloat(document.getElementById('sollBestand').value) || 0) * 100);
+
+            if (state.manualDepositCounts[val] === undefined) {
+                const currentDist = computeCurrentDistribution(fsvCents, state.countedCounts);
+                state.manualDepositCounts[val] = currentDist[val] || 0;
             }
 
-            const counted = parseInt(countedCounts[val]) || 0;
-            let current = manualDepositCounts[val] + delta;
+            const counted = parseInt(state.countedCounts[val]) || 0;
+            let current = state.manualDepositCounts[val] + delta;
             
             if (current < 0) current = 0;
             if (current > counted) current = counted;
 
-            manualDepositCounts[val] = current;
-            manuallyChanged[val] = true;
+            state.manualDepositCounts[val] = current;
+
+            const perfectAuto = computeAutomaticDistribution(fsvCents, state.countedCounts);
+            if (current === (perfectAuto[val] || 0)) {
+                delete state.manualDepositCounts[val];
+                delete state.manuallyChanged[val];
+            } else {
+                state.manuallyChanged[val] = true;
+            }
 
             calculate();
         }
 
-        // INTELLIGENTE EINZAHLUNGS-LOGIK (1-5ct zuerst, große Scheine, 5€/10€ schonen, überzählige Münzen)
-        function computeAutomaticDistribution() {
-            const targetGeldbeutelCents = Math.round((parseFloat(document.getElementById('geldbeutelBasis').value) || 0) * 100);
-            
-            let totalIstCents = 0;
-            denominations.forEach(d => {
-                totalIstCents += (parseInt(countedCounts[d.value]) || 0) * d.value;
-            });
+        function resetDistribution() {
+            state.manualDepositCounts = {};
+            state.manuallyChanged = {};
+            calculate();
+        }
 
-            let targetDepositCents = totalIstCents - targetGeldbeutelCents;
-            if (targetDepositCents < 0) targetDepositCents = 0;
+        function isManuallyChanged(val) {
+            return state.manuallyChanged[val] === true;
+        }
 
-            let remainingDeposit = targetDepositCents;
-            let autoDeposit = {};
+        // Verteilungslogik: Reine automatische Stückelungsberechnung ohne globale Seiteneffekte
+        function computeAutomaticDistribution(targetCents, countedData) {
+            let remainingDeposit = targetCents;
+            const autoDeposit = {};
             denominations.forEach(d => autoDeposit[d.value] = 0);
-
-            // Respektiere vom User manuell gesetzte Zeilen
-            denominations.forEach(d => {
-                if (manualized(d.value)) {
-                    const take = Math.min(parseInt(countedCounts[d.value]) || 0, manualDepositCounts[d.value] || 0);
-                    autoDeposit[d.value] = take;
-                    remainingDeposit -= take * d.value;
-                }
-            });
 
             if (remainingDeposit <= 0) return autoDeposit;
 
-            // 1. ZUERST: 1, 2 und 5 Cent Münzen komplett einzahlen
-            [5, 2, 1].forEach(val => {
-                if (!manualized(val)) {
-                    const avail = parseInt(countedCounts[val]) || 0;
-                    if (avail > 0 && remainingDeposit > 0) {
-                        const take = Math.min(avail, Math.floor(remainingDeposit / val));
-                        autoDeposit[val] = take;
-                        remainingDeposit -= take * val;
-                    }
-                }
+            // 1. Kleinstmünzen (1, 2, 5 Cent) auf volle 10er-Schritte abrunden
+            let totalSmallCentsAvailable = 0;
+            SETTINGS.smallCoinValues.forEach(val => {
+                totalSmallCentsAvailable += (parseInt(countedData[val]) || 0) * val;
             });
 
-            // 2. GROSSE SCHEINE EINZAHLEN (500, 200, 100, 50, 20 €)
-            [50000, 20000, 10000, 5000, 2000].forEach(val => {
-                if (!manualized(val) && remainingDeposit >= val) {
-                    const avail = parseInt(countedCounts[val]) || 0;
+            if (totalSmallCentsAvailable > 0 && remainingDeposit > 0) {
+                const centsToKeep = totalSmallCentsAvailable % SETTINGS.smallCoinRoundingBase;
+                const centsPossibleToDeposit = totalSmallCentsAvailable - centsToKeep;
+                const targetSmallDepositCents = Math.min(remainingDeposit, centsPossibleToDeposit);
+
+                let subRemaining = targetSmallDepositCents;
+                SETTINGS.smallCoinValues.forEach(val => {
+                    if (subRemaining > 0) {
+                        const avail = parseInt(countedData[val]) || 0;
+                        const take = Math.min(avail, Math.floor(subRemaining / val));
+                        autoDeposit[val] = take;
+                        subRemaining -= take * val;
+                        remainingDeposit -= take * val;
+                    }
+                });
+            }
+
+            // 2. Große Scheine bevorzugt für die Einzahlung heranziehen
+            SETTINGS.largeNoteValues.forEach(val => {
+                if (remainingDeposit >= val) {
+                    const avail = parseInt(countedData[val]) || 0;
                     if (avail > 0) {
                         const take = Math.min(avail, Math.floor(remainingDeposit / val));
                         autoDeposit[val] = take;
@@ -283,12 +434,12 @@
                 }
             });
 
-            // 3. ÜBERZÄHLIGE MÜNZEN EINZAHLEN (wenn mehr als 15 Stück vorhanden sind)
-            [200, 100, 50, 20, 10].forEach(val => {
-                if (!manualized(val) && remainingDeposit >= val) {
-                    const avail = parseInt(countedCounts[val]) || 0;
-                    if (avail > 15) {
-                        const surplus = avail - 15;
+            // 3. Überzählige Münzen oberhalb des Zielbestands (targetCoinCount) abschöpfen
+            SETTINGS.standardCoinValues.forEach(val => {
+                if (remainingDeposit >= val) {
+                    const avail = parseInt(countedData[val]) || 0;
+                    if (avail > SETTINGS.optimization.targetCoinCount) {
+                        const surplus = avail - SETTINGS.optimization.targetCoinCount;
                         const take = Math.min(surplus, Math.floor(remainingDeposit / val));
                         autoDeposit[val] = take;
                         remainingDeposit -= take * val;
@@ -296,12 +447,12 @@
                 }
             });
 
-            // 4. KLEINE SCHEINE (10 € und 5 €) & RESTLICHE MÜNZEN
-            [1000, 500, 200, 100, 50, 20, 10].forEach(val => {
-                if (!manualized(val) && remainingDeposit >= val) {
-                    const avail = parseInt(countedCounts[val]) || 0;
+            // 4. Verbleibenden Restbetrag über kleine Scheine und restliche Münzen auffüllen
+            SETTINGS.smallNoteAndCoinValues.forEach(val => {
+                if (remainingDeposit >= val) {
+                    const actualAvail = parseInt(countedData[val]) || 0;
                     const currentAlreadyIn = autoDeposit[val] || 0;
-                    const canTakeMore = avail - currentAlreadyIn;
+                    const canTakeMore = actualAvail - currentAlreadyIn;
                     if (canTakeMore > 0) {
                         const take = Math.min(canTakeMore, Math.floor(remainingDeposit / val));
                         autoDeposit[val] += take;
@@ -313,52 +464,130 @@
             return autoDeposit;
         }
 
-        function manualized(val) {
-            return manuallyChanged[val] === true;
+        // Verteilungslogik: Kombiniert manuell fixierte Zeilen mit automatischer Restberechnung
+        function computeCurrentDistribution(targetCents, countedData) {
+            let remainingDeposit = targetCents;
+            const resultDeposit = {};
+            denominations.forEach(d => resultDeposit[d.value] = 0);
+
+            denominations.forEach(d => {
+                if (isManuallyChanged(d.value)) {
+                    const counted = parseInt(countedData[d.value]) || 0;
+                    const val = Math.min(counted, state.manualDepositCounts[d.value] || 0);
+                    resultDeposit[d.value] = val;
+                    remainingDeposit -= val * d.value;
+                }
+            });
+
+            if (remainingDeposit <= 0) return resultDeposit;
+
+            // Isolierte Kopie der Bestandsdaten ohne manuell fixierte Stückelungen erstellen
+            const unfixedCountedData = {};
+            denominations.forEach(d => {
+                unfixedCountedData[d.value] = isManuallyChanged(d.value) ? 0 : (countedData[d.value] || 0);
+            });
+
+            const subAuto = computeAutomaticDistribution(remainingDeposit, unfixedCountedData);
+
+            denominations.forEach(d => {
+                if (!isManuallyChanged(d.value)) {
+                    resultDeposit[d.value] = subAuto[d.value] || 0;
+                }
+            });
+
+            return resultDeposit;
         }
 
-        function calculate() {
+        // Einzahlungsberechnung: Ermittelt Ist-Summe, Soll-Summe, Differenz und Fehlbestandsstatus
+        function calculateTotals() {
             const fsvCents = Math.round((parseFloat(document.getElementById('sollBestand').value) || 0) * 100);
             const wechselgeldCents = Math.round((parseFloat(document.getElementById('geldbeutelBasis').value) || 0) * 100);
             const sollGesamtCents = fsvCents + wechselgeldCents;
 
             let totalIstCents = 0;
             denominations.forEach(d => {
-                totalIstCents += (parseInt(countedCounts[d.value]) || 0) * d.value;
+                totalIstCents += (parseInt(state.countedCounts[d.value]) || 0) * d.value;
             });
+
+            const countDiffCents = totalIstCents - sollGesamtCents;
 
             document.getElementById('countBlockIst').textContent = (totalIstCents / 100).toFixed(2) + ' €';
             document.getElementById('countBlockSoll').textContent = (sollGesamtCents / 100).toFixed(2) + ' €';
-            
-            const countDiffCents = totalIstCents - sollGesamtCents;
+
             const countDiffEl = document.getElementById('countBlockDiff');
             countDiffEl.textContent = (countDiffCents >= 0 ? '+' : '') + (countDiffCents / 100).toFixed(2) + ' €';
             countDiffEl.className = "font-bold " + (countDiffCents === 0 ? 'text-green-400' : (countDiffCents > 0 ? 'text-blue-400' : 'text-red-400'));
 
-            let autoDist = computeAutomaticDistribution();
+            return {
+                fsvCents,
+                wechselgeldCents,
+                sollGesamtCents,
+                totalIstCents,
+                countDiffCents
+            };
+        }
 
+        // Rendert die Verteilungstabelle, prüft FSV-Deckung und gibt Summen sowie Restbestand zurück
+        function renderDistribution(fsvCents, totalIstCents, perfectAutoDist, currentDist) {
             const tbody = document.getElementById('distributionTableBody');
             tbody.innerHTML = '';
 
             let finalEinzahlungCents = 0;
+            denominations.forEach(d => {
+                finalEinzahlungCents += (currentDist[d.value] || 0) * d.value;
+            });
+
+            const sumMatchesFSV = (Math.round(finalEinzahlungCents) === Math.round(fsvCents));
+
+            // Warnhinweis aktualisieren (Prüfung auf Unterdeckung oder Rundungsreste bei Kleinstmünzen)
+            const warningBox = document.getElementById('shortageWarning');
+            const warningText = document.getElementById('shortageWarningText');
+            
+            if (fsvCents > 0 && totalIstCents < fsvCents) {
+                const fehlbetragEuro = ((fsvCents - totalIstCents) / 100).toFixed(2);
+                warningText.textContent = `Die gewünschte FSV-Einzahlung kann mit dem gezählten Bestand nicht vollständig erreicht werden (Fehlbetrag: ${fehlbetragEuro} €).`;
+                warningBox.classList.remove('hidden');
+            } else if (fsvCents > 0 && !sumMatchesFSV) {
+                const differenzEuro = Math.abs(fsvCents - finalEinzahlungCents) / 100;
+                warningText.textContent = `Die FSV-Einzahlung weicht um ${differenzEuro.toFixed(2)} € vom Soll ab (Einzahlung: ${(finalEinzahlungCents/100).toFixed(2)} € statt ${(fsvCents/100).toFixed(2)} €).`;
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            let renderedEinzahlungCents = 0;
             let finalGeldbeutelCents = 0;
-            let walletCounts = {};
+            const walletCounts = {};
 
             denominations.forEach(d => {
-                const counted = parseInt(countedCounts[d.value]) || 0;
-                const depositCount = manualized(d.value) ? (manualDepositCounts[d.value] || 0) : (autoDist[d.value] || 0);
+                const counted = parseInt(state.countedCounts[d.value]) || 0;
+                const depositCount = currentDist[d.value] || 0;
                 const walletCount = counted - depositCount;
 
                 walletCounts[d.value] = walletCount;
-                finalEinzahlungCents += depositCount * d.value;
+                renderedEinzahlungCents += depositCount * d.value;
                 finalGeldbeutelCents += walletCount * d.value;
 
-                const isMan = manualized(d.value);
-                const controlBorderClass = isMan ? 'border-amber-400 bg-amber-950/20' : 'border-slate-800 bg-slate-950';
-                const textNumberColor = isMan ? 'text-amber-300 font-extrabold' : 'text-white font-bold';
-                const greyIndicator = isMan ? 
-                    `<span class="text-[10px] text-transparent font-mono w-6 text-right select-none">(0)</span>` : 
-                    `<span class="text-[10px] text-slate-500 font-mono w-6 text-right">(${depositCount})</span>`;
+                const isMan = isManuallyChanged(d.value);
+
+                let borderClass = 'border-slate-800 bg-slate-950';
+                let numberColor = 'text-white font-bold';
+
+                if (isMan) {
+                    if (!sumMatchesFSV) {
+                        borderClass = 'border-red-500 bg-red-950/20';
+                        numberColor = 'text-red-400 font-extrabold';
+                    } else {
+                        borderClass = 'border-amber-400 bg-amber-950/20';
+                        numberColor = 'text-amber-300 font-extrabold';
+                    }
+                }
+
+                const refAutoCount = perfectAutoDist[d.value] || 0;
+                let greyIndicator = `<span class="text-[10px] text-transparent font-mono w-6 text-right select-none">(0)</span>`;
+                if (depositCount !== refAutoCount) {
+                    greyIndicator = `<span class="text-[10px] text-slate-500 font-mono w-6 text-right">(${refAutoCount})</span>`;
+                }
 
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-800/40 text-slate-200";
@@ -367,9 +596,9 @@
                     <td class="py-1 text-center text-slate-400 font-mono">${counted}</td>
                     <td class="py-1 text-center text-amber-300 font-mono">${walletCount}</td>
                     <td class="py-1 text-center">
-                        <div class="inline-flex items-center justify-between ${controlBorderClass} border-2 rounded-lg px-2 py-1 w-36 transition-colors">
+                        <div class="inline-flex items-center justify-between ${borderClass} border-2 rounded-lg px-2 py-0.5 w-36 transition-colors">
                             <button onclick="changeDepositCount(${d.value}, -1)" class="text-slate-400 hover:text-white px-2 py-0.5 font-bold text-sm bg-slate-900 rounded">-</button>
-                            <span class="w-6 text-center ${textNumberColor} text-sm">${depositCount}</span>
+                            <span class="w-6 text-center ${numberColor} text-sm">${depositCount}</span>
                             <button onclick="changeDepositCount(${d.value}, 1)" class="text-slate-400 hover:text-white px-2 py-0.5 font-bold text-sm bg-slate-900 rounded">+</button>
                             <div class="flex items-center justify-end">${greyIndicator}</div>
                         </div>
@@ -379,62 +608,54 @@
                 tbody.appendChild(tr);
             });
 
-            document.getElementById('totalIst').textContent = (totalIstCents / 100).toFixed(2) + ' €';
-            
-            const diffCents = totalIstCents - fsvCents;
-            const diffEl = document.getElementById('totalDiff');
-            diffEl.textContent = (diffCents >= 0 ? '+' : '') + (diffCents / 100).toFixed(2) + ' €';
-            diffEl.className = "font-bold " + (diffCents === 0 ? 'text-green-400' : (diffCents > 0 ? 'text-blue-400' : 'text-red-400'));
-
-            document.getElementById('einzahlungSumme').textContent = (finalEinzahlungCents / 100).toFixed(2) + ' €';
+            document.getElementById('einzahlungSumme').textContent = (renderedEinzahlungCents / 100).toFixed(2) + ' €';
             document.getElementById('neuerGeldbeutelSumme').textContent = (finalGeldbeutelCents / 100).toFixed(2) + ' €';
 
-            // --- WECHSELGELD-OPTIMIERUNG (Toleranz 12-18 Stk.) ---
-            const optTbody = document.getElementById('optimizationTableBody');
-            optTbody.innerHTML = '';
+            return {
+                finalEinzahlungCents: renderedEinzahlungCents,
+                finalGeldbeutelCents,
+                walletCounts
+            };
+        }
 
-            document.getElementById('optHeaderTitle').innerHTML = `<span>🪙</span> Wechselgeld-Optimierung (Ziel: ${(wechselgeldCents / 100).toFixed(2)} € | Toleranz 12–18 Stk.)`;
+        // Wechselgeldoptimierung: Berechnet Zielstückelung anhand von Toleranzbereichen und Soll-Noten
+        function calculateOptimization(wechselgeldCents, walletCounts) {
+            const optCfg = SETTINGS.optimization;
+            const targetMap = {};
 
-            let targetMap = {};
-            const coinVals = [200, 100, 50, 20, 10];
-
-            coinVals.forEach(val => {
-                let cur = walletCounts[val] || 0;
-                if (cur >= 12 && cur <= 18) {
+            SETTINGS.standardCoinValues.forEach(val => {
+                const cur = walletCounts[val] || 0;
+                if (cur >= optCfg.minCoinCount && cur <= optCfg.maxCoinCount) {
                     targetMap[val] = cur;
                 } else {
-                    targetMap[val] = 15;
+                    targetMap[val] = optCfg.targetCoinCount;
                 }
             });
 
-            targetMap[5] = 0;
-            targetMap[2] = 0;
-            targetMap[1] = 0;
+            SETTINGS.smallCoinValues.forEach(val => {
+                targetMap[val] = 0;
+            });
 
             let coinsSubTotalCents = 0;
-            coinVals.forEach(val => {
+            SETTINGS.standardCoinValues.forEach(val => {
                 coinsSubTotalCents += targetMap[val] * val;
             });
 
             let remainingForNotesCents = wechselgeldCents - coinsSubTotalCents;
 
-            let tempNotes = { 50000: 0, 20000: 0, 10000: 0, 5000: 0, 2000: 0, 1000: 0, 500: 0 };
-            
-            let desiredFives = 6;
-            let desiredTens = 4;
+            const tempNotes = { 50000: 0, 20000: 0, 10000: 0, 5000: 0, 2000: 0, 1000: 0, 500: 0 };
 
-            let allocFives = Math.min(desiredFives, Math.floor(remainingForNotesCents / 500));
+            const allocFives = Math.min(optCfg.desired5EuroNotes, Math.floor(remainingForNotesCents / 500));
             tempNotes[500] = allocFives;
             remainingForNotesCents -= allocFives * 500;
 
-            let allocTens = Math.min(desiredTens, Math.floor(remainingForNotesCents / 1000));
+            const allocTens = Math.min(optCfg.desired10EuroNotes, Math.floor(remainingForNotesCents / 1000));
             tempNotes[1000] = allocTens;
             remainingForNotesCents -= allocTens * 1000;
 
-            const noteSteps = [5000, 2000, 1000, 500];
-            noteSteps.forEach(v => {
+            optCfg.fallbackNoteSteps.forEach(v => {
                 if (remainingForNotesCents > 0) {
-                    let p = Math.floor(remainingForNotesCents / v);
+                    const p = Math.floor(remainingForNotesCents / v);
                     tempNotes[v] = (tempNotes[v] || 0) + p;
                     remainingForNotesCents -= p * v;
                 }
@@ -443,7 +664,7 @@
             if (remainingForNotesCents > 0) {
                 while (remainingForNotesCents > 0) {
                     let allocatedInLoop = false;
-                    for (let coinVal of coinVals) {
+                    for (const coinVal of SETTINGS.standardCoinValues) {
                         if (remainingForNotesCents >= coinVal) {
                             targetMap[coinVal] += 1;
                             remainingForNotesCents -= coinVal;
@@ -459,9 +680,23 @@
                 targetMap[v] = tempNotes[v];
             });
 
+            return targetMap;
+        }
+
+        // Rendert die Optimierungstabelle und die Zusammenfassung (Rausnehmen / Reinlegen)
+        function renderOptimization(wechselgeldCents, walletCounts, targetMap) {
+            const optCfg = SETTINGS.optimization;
+            const optTbody = document.getElementById('optimizationTableBody');
+            optTbody.innerHTML = '';
+
+            document.getElementById('optHeaderTitle').innerHTML = `<span>🪙</span> Wechselgeld-Optimierung <br>(Ziel: ${(wechselgeldCents / 100).toFixed(2)} € | Toleranz ${optCfg.minCoinCount}–${optCfg.maxCoinCount} Stk.)`;
+
+            const takeOutItems = [];
+            const putInItems = [];
+
             denominations.forEach(d => {
                 const current = walletCounts[d.value] || 0;
-                if (d.value >= 20000) return;
+                if (d.value >= optCfg.maxVisibleNoteValue) return;
 
                 const target = targetMap[d.value] || 0;
                 const diff = current - target;
@@ -471,8 +706,11 @@
                     actionHTML = '<span class="text-green-400 font-bold">✓ Optimal</span>';
                 } else if (diff > 0) {
                     actionHTML = `<span class="text-blue-400 font-bold">▼ -${diff} Stk</span>`;
+                    takeOutItems.push(`${diff}× ${d.label}`);
                 } else {
-                    actionHTML = `<span class="text-amber-400 font-bold">▲ +${Math.abs(diff)} Stk</span>`;
+                    const addCount = Math.abs(diff);
+                    actionHTML = `<span class="text-amber-400 font-bold">▲ +${addCount} Stk</span>`;
+                    putInItems.push(`${addCount}× ${d.label}`);
                 }
 
                 const tr = document.createElement('tr');
@@ -485,14 +723,69 @@
                 `;
                 optTbody.appendChild(tr);
             });
+
+            const takeOutEl = document.getElementById('optTakeOutList');
+            const putInEl = document.getElementById('optPutInList');
+
+            if (takeOutItems.length > 0) {
+                takeOutEl.textContent = takeOutItems.join(', ');
+                takeOutEl.className = 'text-blue-300 font-semibold';
+            } else {
+                takeOutEl.textContent = 'Nichts (Optimal)';
+                takeOutEl.className = 'text-slate-500';
+            }
+
+            if (putInItems.length > 0) {
+                putInEl.textContent = putInItems.join(', ');
+                putInEl.className = 'text-amber-300 font-semibold';
+            } else {
+                putInEl.textContent = 'Nichts (Optimal)';
+                putInEl.className = 'text-slate-500';
+            }
+
+            return { takeOutItems, putInItems };
+        }
+
+        // Aktualisiert das Ergebnis-Snapshot im zentralen State für den JSON-Export
+        function updateSnapshot(totals, distResult, currentDist, optSummary) {
+            state.lastCalculatedSnapshot = {
+                gezahltGesamtEuro: +(totals.totalIstCents / 100).toFixed(2),
+                differenzZumSollEuro: +(totals.countDiffCents / 100).toFixed(2),
+                einzahlungEuro: +(distResult.finalEinzahlungCents / 100).toFixed(2),
+                neuerWechselgeldBestandEuro: +(distResult.finalGeldbeutelCents / 100).toFixed(2),
+                einzahlungStueckelung: currentDist,
+                wechselgeldStueckelung: distResult.walletCounts,
+                optimierung: {
+                    rausnehmen: optSummary.takeOutItems,
+                    reinlegen: optSummary.putInItems
+                }
+            };
+        }
+
+        // Haupt-Orchestrator für alle Berechnungsschritte, UI-Updates und State-Persistierung
+        function calculate() {
+            const totals = calculateTotals();
+            const perfectAutoDist = computeAutomaticDistribution(totals.fsvCents, state.countedCounts);
+            const currentDist = computeCurrentDistribution(totals.fsvCents, state.countedCounts);
+            const distResult = renderDistribution(totals.fsvCents, totals.totalIstCents, perfectAutoDist, currentDist);
+            const targetMap = calculateOptimization(totals.wechselgeldCents, distResult.walletCounts);
+            const optSummary = renderOptimization(totals.wechselgeldCents, distResult.walletCounts, targetMap);
+
+            updateSnapshot(totals, distResult, currentDist, optSummary);
+            saveState();
         }
 
         function resetForm() {
-            countedCounts = {};
-            manualDepositCounts = {};
-            manuallyChanged = {};
+            state.countedCounts = {};
+            state.manualDepositCounts = {};
+            state.manuallyChanged = {};
+            state.lastCalculatedSnapshot = {};
+            document.getElementById('abrechnungsDatum').value = getLocalDate();
             document.getElementById('sollBestand').value = '';
-            document.getElementById('geldbeutelBasis').value = '100.00';
+            document.getElementById('geldbeutelBasis').value = SETTINGS.defaultWalletBase;
+            try {
+                localStorage.removeItem(SETTINGS.storageKey);
+            } catch (e) {}
             initUI();
         }
 
