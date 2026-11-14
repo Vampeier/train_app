@@ -8,6 +8,15 @@
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Kalender-Icon im Datumsfeld für den Dark-Mode hell einfärben */
+        input[type="date"] {
+            color-scheme: dark;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85);
+            cursor: pointer;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-full flex flex-col p-2 select-none">
@@ -27,14 +36,14 @@
         </div>
     </header>
 
-    <!-- Hauptbereich (pb-24 sorgt dafür, dass unten genug Platz bleibt, wenn die Box aktiv ist) -->
+    <!-- Hauptbereich -->
     <main class="flex-1 space-y-2 max-w-4xl mx-auto w-full pb-24">
         
         <!-- Steuerungs-Panel (Datum, FSV bar, Wechselgeld) -->
         <div class="bg-slate-900 border border-slate-800 p-2 rounded-xl grid grid-cols-3 gap-1.5">
             <div>
                 <label class="text-[10px] text-slate-400 block font-semibold mb-0.5 truncate">Datum:</label>
-                <input type="date" id="abrechnungsDatum" oninput="calculate()"
+                <input type="date" id="abrechnungsDatum" onchange="onDateChange()"
                        class="w-full bg-slate-950 border border-slate-700 text-white text-[11px] rounded px-1.5 py-1.5 focus:outline-none focus:border-blue-500 font-mono">
             </div>
             <div>
@@ -163,7 +172,7 @@
     <script>
         // Zentrale Konfiguration aller Konstanten und Schwellenwerte
         const SETTINGS = {
-            storageKey: 'neb_kassenabrechnung_data_v1',
+            storageKeyPrefix: 'neb_kassenabrechnung_',
             defaultWalletBase: '100.00',
             smallCoinValues: [5, 2, 1],
             smallCoinRoundingBase: 10,
@@ -212,7 +221,13 @@
             return new Date().toLocaleDateString('sv-SE');
         }
 
-        // LocalStorage: Aktuellen Formular- und Berechnungszustand persistent sichern
+        // Generiert den tagesabhängigen Storage-Schlüssel
+        function getStorageKey() {
+            const datum = document.getElementById('abrechnungsDatum').value || getLocalDate();
+            return SETTINGS.storageKeyPrefix + datum;
+        }
+
+        // LocalStorage: Aktuellen Formular- und Berechnungszustand persistent für den gewählten Tag sichern
         function saveState() {
             const payload = {
                 datum: document.getElementById('abrechnungsDatum').value,
@@ -223,31 +238,51 @@
                 manuallyChanged: state.manuallyChanged
             };
             try {
-                localStorage.setItem(SETTINGS.storageKey, JSON.stringify(payload));
+                localStorage.setItem(getStorageKey(), JSON.stringify(payload));
             } catch (e) {
                 console.warn('LocalStorage nicht verfügbar:', e);
             }
         }
 
-        // LocalStorage: Gespeicherten Zustand beim Start wiederherstellen
-        function loadState() {
+        // LocalStorage: Gespeicherten Zustand für das aktuell eingestellte Datum laden (oder Formular leeren)
+        function loadStateForCurrentDate() {
             try {
-                const raw = localStorage.getItem(SETTINGS.storageKey);
+                const raw = localStorage.getItem(getStorageKey());
                 if (raw) {
                     const saved = JSON.parse(raw);
-                    document.getElementById('abrechnungsDatum').value = saved.datum || getLocalDate();
-
-                    if (saved.fsvBar !== undefined) document.getElementById('sollBestand').value = saved.fsvBar;
-                    if (saved.wechselgeldBasis !== undefined) document.getElementById('geldbeutelBasis').value = saved.wechselgeldBasis;
-                    if (saved.countedCounts) state.countedCounts = saved.countedCounts;
-                    if (saved.manualDepositCounts) state.manualDepositCounts = saved.manualDepositCounts;
-                    if (saved.manuallyChanged) state.manuallyChanged = saved.manuallyChanged;
-                    return;
+                    document.getElementById('sollBestand').value = saved.fsvBar !== undefined ? saved.fsvBar : '';
+                    document.getElementById('geldbeutelBasis').value = saved.wechselgeldBasis !== undefined ? saved.wechselgeldBasis : SETTINGS.defaultWalletBase;
+                    state.countedCounts = saved.countedCounts || {};
+                    state.manualDepositCounts = saved.manualDepositCounts || {};
+                    state.manuallyChanged = saved.manuallyChanged || {};
+                    return true;
                 }
             } catch (e) {
                 console.warn('Fehler beim Laden aus LocalStorage:', e);
             }
-            document.getElementById('abrechnungsDatum').value = getLocalDate();
+
+            // Fallback: Wenn für diesen Tag nichts gespeichert ist, Felder leeren
+            document.getElementById('sollBestand').value = '';
+            document.getElementById('geldbeutelBasis').value = SETTINGS.defaultWalletBase;
+            state.countedCounts = {};
+            state.manualDepositCounts = {};
+            state.manuallyChanged = {};
+            return false;
+        }
+
+        // Wird aufgerufen, wenn der Benutzer das Datum ändert
+        function onDateChange() {
+            loadStateForCurrentDate();
+            
+            // Eingabefelder der Zählung im DOM an den geladenen State anpassen
+            denominations.forEach(d => {
+                const input = document.querySelector(`.count-input[data-value="${d.value}"]`);
+                if (input) {
+                    input.value = state.countedCounts[d.value] !== undefined ? state.countedCounts[d.value] : '';
+                }
+            });
+
+            calculate();
         }
 
         // JSON Export: Komplette Abrechnung inkl. Eingaben und Ergebnis als Datei herunterladen
@@ -279,7 +314,13 @@
         }
 
         function initUI() {
-            loadState();
+            // Datum initial auf heute setzen, falls noch keins eingetragen ist
+            const datumInput = document.getElementById('abrechnungsDatum');
+            if (!datumInput.value) {
+                datumInput.value = getLocalDate();
+            }
+
+            loadStateForCurrentDate();
 
             const notesGrid = document.getElementById('notesGrid');
             const coinsGrid = document.getElementById('coinsGrid');
@@ -776,16 +817,16 @@
         }
 
         function resetForm() {
+            try {
+                localStorage.removeItem(getStorageKey());
+            } catch (e) {}
+            
             state.countedCounts = {};
             state.manualDepositCounts = {};
             state.manuallyChanged = {};
             state.lastCalculatedSnapshot = {};
-            document.getElementById('abrechnungsDatum').value = getLocalDate();
             document.getElementById('sollBestand').value = '';
             document.getElementById('geldbeutelBasis').value = SETTINGS.defaultWalletBase;
-            try {
-                localStorage.removeItem(SETTINGS.storageKey);
-            } catch (e) {}
             initUI();
         }
 
