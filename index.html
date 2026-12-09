@@ -213,475 +213,411 @@
         //if (externalLink) externalLink.classList.add('hidden');
     }
 
-    
-    const shiftData = {
+
+   const shiftData = {
       "schichten": [
-       /* {
-          "schichtnummer": "52002",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
-          "beginn": "12:51",
-          "ende": "21:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55693", "strecke": "W - F", "von": "13:02", "bis": "13:50" },
-            { "zugnummer": "55698", "strecke": "F - E", "von": "14:09", "bis": "15:44" },
-            { "zugnummer": "55701", "strecke": "E - F", "von": "16:21", "bis": "17:50" },
-            { "zugnummer": "55706", "strecke": "F - E", "von": "18:09", "bis": "19:44" },
-            { "zugnummer": "55709", "strecke": "E - W", "von": "20:21", "bis": "20:58" }
-          ]
-        },*/
-        {
-          "schichtnummer": "52002",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
-          "beginn": "13:53",
-          "ende": "22:50",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55696", "strecke": "W - E", "von": "14:04", "bis": "14:44" },
-            { "zugnummer": "55699", "strecke": "E - L", "von": "15:21", "bis": "16:18" },
-            { "zugnummer": "55702", "strecke": "L - E", "von": "16:44", "bis": "17:44" },
-            { "zugnummer": "55705", "strecke": "E - L", "von": "18:21", "bis": "19:50" },
-            { "zugnummer": "55708", "strecke": "L - E", "von": "19:09", "bis": "20:44" },
-            { "zugnummer": "55711", "strecke": "E - W", "von": "21:21", "bis": "22:50" }
-          ]
-        },
-        {
-          "schichtnummer": "52003",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
-          "beginn": "04:17",
-          "ende": "14:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55676", "strecke": "W - E", "von": "04:28", "bis": "05:04" },
-            { "zugnummer": "55679", "strecke": "E - F", "von": "05:21", "bis": "06:51" },
-            { "zugnummer": "55684", "strecke": "F - E", "von": "07:09", "bis": "08:44" },
-            { "zugnummer": "55687", "strecke": "E - F", "von": "09:21", "bis": "10:50" },
-            { "zugnummer": "55692", "strecke": "F - E", "von": "11:09", "bis": "12:44" },
-            { "zugnummer": "55695", "strecke": "E - W", "von": "13:21", "bis": "13:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52004",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
-          "beginn": "12:53",
-          "ende": "23:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55694", "strecke": "W - E", "von": "13:04", "bis": "13:44" },
-            { "zugnummer": "55697", "strecke": "E - F", "von": "14:21", "bis": "15:50" },
-            { "zugnummer": "55702", "strecke": "F - E", "von": "16:09", "bis": "17:44" },
-            { "zugnummer": "55705", "strecke": "E - F", "von": "18:21", "bis": "19:50" },
-            { "zugnummer": "55710", "strecke": "F - E", "von": "20:09", "bis": "21:44" },
-            { "zugnummer": "55713", "strecke": "E - W", "von": "22:21", "bis": "22:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52005",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
-          "beginn": "04:51",
-          "ende": "13:17",
-          "hinweis": "Post W / Post F",
-          "leistungen": [
-            { "zugnummer": "55677", "strecke": "W - F", "von": "05:02", "bis": "05:51" },
-            { "zugnummer": "55682", "strecke": "F - E", "von": "06:09", "bis": "07:44" },
-            { "zugnummer": "55685", "strecke": "E - F", "von": "08:21", "bis": "09:50" },
-            { "zugnummer": "55690", "strecke": "F - E", "von": "10:09", "bis": "11:44" },
-            { "zugnummer": "55693", "strecke": "E - W", "von": "12:21", "bis": "12:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52006",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
-          "beginn": "13:51",
-          "ende": "00:14",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55695", "strecke": "W - F", "von": "14:02", "bis": "14:50" },
-            { "zugnummer": "55700", "strecke": "F - E", "von": "15:09", "bis": "16:44" },
-            { "zugnummer": "55703", "strecke": "E - F", "von": "17:21", "bis": "18:50" },
-            { "zugnummer": "55708", "strecke": "F - E", "von": "19:09", "bis": "20:44" },
-            { "zugnummer": "55711", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
-            { "zugnummer": "55714", "strecke": "F - W", "von": "23:09", "bis": "00:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52008",
-          "verkehrstage": ["Mo", "Di", "Mi", "Do"],
-          "beginn": "13:50",
-          "ende": "00:12",
-          "hinweis": "KT von 52001",
-          "leistungen": [
-            { "zugnummer": "55696", "strecke": "W - E", "von": "14:04", "bis": "14:44" },
-            { "zugnummer": "55699", "strecke": "E - F", "von": "15:21", "bis": "16:50" },
-            { "zugnummer": "55704", "strecke": "F - E", "von": "17:09", "bis": "18:44" },
-            { "zugnummer": "55707", "strecke": "E - F", "von": "19:21", "bis": "20:50" },
-            { "zugnummer": "55712", "strecke": "F - E", "von": "21:09", "bis": "22:44" },
-            { "zugnummer": "55715", "strecke": "E - W", "von": "23:21", "bis": "23:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52011",
-          "verkehrstage": ["Mo", "Mi", "Fr"],
-          "beginn": "03:47",
-          "ende": "14:17",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55675", "strecke": "W - F", "von": "03:48", "bis": "04:36" },
-            { "zugnummer": "55680", "strecke": "F - E", "von": "05:06", "bis": "06:44" },
-            { "zugnummer": "55683", "strecke": "E - F", "von": "07:21", "bis": "08:50" },
-            { "zugnummer": "55688", "strecke": "F - E", "von": "09:09", "bis": "10:44" },
-            { "zugnummer": "55691", "strecke": "E - F", "von": "11:21", "bis": "12:50" },
-            { "zugnummer": "55696", "strecke": "F - W", "von": "13:09", "bis": "14:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52017",
-          "verkehrstage": ["Mo", "Mi", "Fr"],
-          "beginn": "04:53",
-          "ende": "13:14",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55678", "strecke": "W - E", "von": "05:04", "bis": "05:44" },
-            { "zugnummer": "55681", "strecke": "E - F", "von": "06:21", "bis": "07:50" },
-            { "zugnummer": "55686", "strecke": "F - E", "von": "08:09", "bis": "09:44" },
-            { "zugnummer": "55689", "strecke": "E - F", "von": "10:21", "bis": "11:50" },
-            { "zugnummer": "55694", "strecke": "E - W", "von": "12:09", "bis": "13:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52021",
-          "verkehrstage": ["Di", "Do"],
-          "beginn": "03:37",
-          "ende": "14:17",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55675", "strecke": "W - F", "von": "03:48", "bis": "04:36" },
-            { "zugnummer": "55680", "strecke": "F - E", "von": "05:06", "bis": "06:44" },
-            { "zugnummer": "55683", "strecke": "E - F", "von": "07:21", "bis": "08:50" },
-            { "zugnummer": "55688", "strecke": "F - E", "von": "09:09", "bis": "10:44" },
-            { "zugnummer": "55691", "strecke": "E - F", "von": "11:21", "bis": "12:50" },
-            { "zugnummer": "55696", "strecke": "F - W", "von": "13:09", "bis": "14:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52027",
-          "verkehrstage": ["Di", "Do"],
-          "beginn": "04:53",
-          "ende": "13:14",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55678", "strecke": "W - E", "von": "05:04", "bis": "05:44" },
-            { "zugnummer": "55681", "strecke": "E - F", "von": "06:21", "bis": "07:50" },
-            { "zugnummer": "55686", "strecke": "F - E", "von": "08:09", "bis": "09:44" },
-            { "zugnummer": "55689", "strecke": "E - F", "von": "10:21", "bis": "11:50" },
-            { "zugnummer": "55694", "strecke": "E - W", "von": "12:09", "bis": "13:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52050",
-          "verkehrstage": ["Fr"],
-          "beginn": "19:48",
-          "ende": "02:12",
-          "hinweis": "KT von 52058",
-          "leistungen": [
-            { "zugnummer": "55707", "strecke": "W - F", "von": "20:02", "bis": "20:50" },
-            { "zugnummer": "55712", "strecke": "F - E", "von": "21:09", "bis": "22:44" },
-            { "zugnummer": "55715", "strecke": "E - W", "von": "23:21", "bis": "23:58" },
-            { "zugnummer": "55714", "strecke": "W - E", "von": "00:04", "bis": "00:44" },
-            { "zugnummer": "55717", "strecke": "E - W", "von": "01:21", "bis": "01:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52058",
-          "verkehrstage": ["Fr"],
-          "beginn": "13:50",
-          "ende": "20:15",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55696", "strecke": "W - E", "von": "14:04", "bis": "14:44" },
-            { "zugnummer": "55699", "strecke": "E - F", "von": "15:21", "bis": "16:50" },
-            { "zugnummer": "55704", "strecke": "F - E", "von": "17:09", "bis": "18:44" },
-            { "zugnummer": "55707", "strecke": "E - W", "von": "19:21", "bis": "19:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52061",
-          "verkehrstage": ["Sa"],
-          "beginn": "05:53",
-          "ende": "16:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55680", "strecke": "W - E", "von": "06:04", "bis": "06:44" },
-            { "zugnummer": "55683", "strecke": "E - F", "von": "07:21", "bis": "08:50" },
-            { "zugnummer": "55688", "strecke": "F - E", "von": "09:09", "bis": "10:44" },
-            { "zugnummer": "55691", "strecke": "E - F", "von": "11:21", "bis": "12:50" },
-            { "zugnummer": "55696", "strecke": "F - E", "von": "13:09", "bis": "14:44" },
-            { "zugnummer": "55699", "strecke": "E - W", "von": "15:21", "bis": "15:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52062",
-          "verkehrstage": ["Sa"],
-          "beginn": "12:51",
-          "ende": "21:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55693", "strecke": "W - F", "von": "13:02", "bis": "13:50" },
-            { "zugnummer": "55698", "strecke": "F - E", "von": "14:09", "bis": "15:44" },
-            { "zugnummer": "55701", "strecke": "E - F", "von": "16:21", "bis": "17:50" },
-            { "zugnummer": "55706", "strecke": "F - E", "von": "18:09", "bis": "19:44" },
-            { "zugnummer": "55709", "strecke": "E - W", "von": "20:21", "bis": "20:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52063",
-          "verkehrstage": ["Sa"],
-          "beginn": "04:17",
-          "ende": "14:12",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55676", "strecke": "W - E", "von": "04:28", "bis": "05:04" },
-            { "zugnummer": "55679", "strecke": "E - F", "von": "05:21", "bis": "06:51" },
-            { "zugnummer": "55684", "strecke": "F - E", "von": "07:09", "bis": "08:44" },
-            { "zugnummer": "55687", "strecke": "E - F", "von": "09:21", "bis": "10:50" },
-            { "zugnummer": "55692", "strecke": "F - E", "von": "11:09", "bis": "12:44" },
-            { "zugnummer": "55695", "strecke": "E - W", "von": "13:21", "bis": "13:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52064",
-          "verkehrstage": ["Sa"],
-          "beginn": "12:51",
-          "ende": "21:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55694", "strecke": "W - E", "von": "13:04", "bis": "13:44" },
-            { "zugnummer": "55697", "strecke": "E - F", "von": "14:21", "bis": "15:50" },
-            { "zugnummer": "55702", "strecke": "F - E", "von": "16:09", "bis": "17:44" },
-            { "zugnummer": "55705", "strecke": "E - F", "von": "18:21", "bis": "19:50" },
-            { "zugnummer": "55710", "strecke": "F - E", "von": "20:09", "bis": "21:44" },
-            { "zugnummer": "55713", "strecke": "E - W", "von": "22:21", "bis": "22:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52065",
-          "verkehrstage": ["Sa"],
-          "beginn": "04:51",
-          "ende": "13:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55677", "strecke": "W - F", "von": "05:02", "bis": "05:51" },
-            { "zugnummer": "55682", "strecke": "F - E", "von": "06:09", "bis": "07:44" },
-            { "zugnummer": "55685", "strecke": "E - F", "von": "08:21", "bis": "09:50" },
-            { "zugnummer": "55690", "strecke": "F - E", "von": "10:09", "bis": "11:44" },
-            { "zugnummer": "55693", "strecke": "E - W", "von": "12:21", "bis": "12:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52066",
-          "verkehrstage": ["Sa"],
-          "beginn": "13:51",
-          "ende": "00:14",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55695", "strecke": "W - F", "von": "14:02", "bis": "14:50" },
-            { "zugnummer": "55700", "strecke": "F - E", "von": "15:09", "bis": "16:44" },
-            { "zugnummer": "55703", "strecke": "E - F", "von": "17:21", "bis": "18:50" },
-            { "zugnummer": "55708", "strecke": "F - E", "von": "19:09", "bis": "20:44" },
-            { "zugnummer": "55711", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
-            { "zugnummer": "55714", "strecke": "F - W", "von": "23:09", "bis": "00:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52067",
-          "verkehrstage": ["Sa"],
-          "beginn": "04:53",
-          "ende": "13:14",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55678", "strecke": "W - E", "von": "05:04", "bis": "05:44" },
-            { "zugnummer": "55681", "strecke": "E - F", "von": "06:21", "bis": "07:50" },
-            { "zugnummer": "55686", "strecke": "F - E", "von": "08:09", "bis": "09:44" },
-            { "zugnummer": "55689", "strecke": "E - F", "von": "10:21", "bis": "11:50" },
-            { "zugnummer": "55694", "strecke": "E - W", "von": "12:09", "bis": "13:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52068",
-          "verkehrstage": ["Sa"],
-          "beginn": "15:51",
-          "ende": "02:12",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55699", "strecke": "E - F", "von": "15:21", "bis": "16:50" },
-            { "zugnummer": "55704", "strecke": "F - E", "von": "17:09", "bis": "18:44" },
-            { "zugnummer": "55707", "strecke": "E - F", "von": "19:21", "bis": "20:50" },
-            { "zugnummer": "55712", "strecke": "F - E", "von": "21:09", "bis": "22:44" },
-            { "zugnummer": "55715", "strecke": "E - W", "von": "23:21", "bis": "23:58" },
-            { "zugnummer": "55714", "strecke": "W - E", "von": "00:04", "bis": "00:44" },
-            { "zugnummer": "55717", "strecke": "E - W", "von": "01:21", "bis": "01:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52071",
-          "verkehrstage": ["So"],
-          "beginn": "05:53",
-          "ende": "16:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55680", "strecke": "W - E", "von": "06:04", "bis": "06:44" },
-            { "zugnummer": "55683", "strecke": "E - F", "von": "07:21", "bis": "08:50" },
-            { "zugnummer": "55688", "strecke": "F - E", "von": "09:09", "bis": "10:44" },
-            { "zugnummer": "55691", "strecke": "E - F", "von": "11:21", "bis": "12:50" },
-            { "zugnummer": "55696", "strecke": "F - W", "von": "13:09", "bis": "14:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52072",
-          "verkehrstage": ["So"],
-          "beginn": "12:51",
-          "ende": "21:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55693", "strecke": "W - F", "von": "13:02", "bis": "13:50" },
-            { "zugnummer": "55698", "strecke": "F - E", "von": "14:09", "bis": "15:44" },
-            { "zugnummer": "55701", "strecke": "E - F", "von": "16:21", "bis": "17:50" },
-            { "zugnummer": "55706", "strecke": "F - E", "von": "18:09", "bis": "19:44" },
-            { "zugnummer": "55709", "strecke": "E - W", "von": "20:21", "bis": "20:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52073",
-          "verkehrstage": ["So"],
-          "beginn": "05:51",
-          "ende": "14:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55679", "strecke": "E - F", "von": "05:21", "bis": "06:51" },
-            { "zugnummer": "55684", "strecke": "F - E", "von": "07:09", "bis": "08:44" },
-            { "zugnummer": "55687", "strecke": "E - F", "von": "09:21", "bis": "10:50" },
-            { "zugnummer": "55692", "strecke": "F - E", "von": "11:09", "bis": "12:44" },
-            { "zugnummer": "55695", "strecke": "E - W", "von": "13:21", "bis": "13:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52074",
-          "verkehrstage": ["So"],
-          "beginn": "12:53",
-          "ende": "23:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55694", "strecke": "W - E", "von": "13:04", "bis": "13:44" },
-            { "zugnummer": "55697", "strecke": "E - F", "von": "14:21", "bis": "15:50" },
-            { "zugnummer": "55702", "strecke": "F - E", "von": "16:09", "bis": "17:44" },
-            { "zugnummer": "55705", "strecke": "E - F", "von": "18:21", "bis": "19:50" },
-            { "zugnummer": "55712", "strecke": "F - E", "von": "20:09", "bis": "21:44" },
-            { "zugnummer": "55713", "strecke": "E - W", "von": "22:21", "bis": "22:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52075",
-          "verkehrstage": ["So"],
-          "beginn": "12:53",
-          "ende": "23:12",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55682", "strecke": "W - E", "von": "07:04", "bis": "07:44" },
-            { "zugnummer": "55685", "strecke": "E - F", "von": "08:21", "bis": "09:50" },
-            { "zugnummer": "55690", "strecke": "F - E", "von": "10:09", "bis": "11:44" },
-            { "zugnummer": "55693", "strecke": "E - W", "von": "12:21", "bis": "12:58" }
-          ]
-        },
-        {
-          "schichtnummer": "52076",
-          "verkehrstage": ["So"],
-          "beginn": "13:51",
-          "ende": "00:14",
-          "hinweis": null,
-          "leistungen": [
-            { "zugnummer": "55695", "strecke": "W - F", "von": "14:02", "bis": "14:50" },
-            { "zugnummer": "55700", "strecke": "F - E", "von": "15:09", "bis": "16:44" },
-            { "zugnummer": "55703", "strecke": "E - F", "von": "17:21", "bis": "18:50" },
-            { "zugnummer": "55708", "strecke": "F - E", "von": "19:09", "bis": "20:44" },
-            { "zugnummer": "55711", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
-            { "zugnummer": "55714", "strecke": "F - W", "von": "23:09", "bis": "00:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52077",
-          "verkehrstage": ["So"],
-          "beginn": "04:53",
-          "ende": "13:14",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55678", "strecke": "W - E", "von": "05:04", "bis": "05:44" },
-            { "zugnummer": "55681", "strecke": "E - F", "von": "06:21", "bis": "07:50" },
-            { "zugnummer": "55686", "strecke": "F - E", "von": "08:09", "bis": "09:44" },
-            { "zugnummer": "55689", "strecke": "E - F", "von": "10:21", "bis": "11:50" },
-            { "zugnummer": "55694", "strecke": "E - W", "von": "12:09", "bis": "13:00" }
-          ]
-        },
-        {
-          "schichtnummer": "52078",
-          "verkehrstage": ["So"],
-          "beginn": "13:53",
-          "ende": "00:12",
-          "hinweis": "KT mitnehmen",
-          "leistungen": [
-            { "zugnummer": "55696", "strecke": "W - E", "von": "14:04", "bis": "14:44" },
-            { "zugnummer": "55699", "strecke": "E - F", "von": "15:21", "bis": "16:50" },
-            { "zugnummer": "55704", "strecke": "F - E", "von": "17:09", "bis": "18:44" },
-            { "zugnummer": "55707", "strecke": "E - F", "von": "19:21", "bis": "20:50" },
-            { "zugnummer": "55712", "strecke": "F - E", "von": "21:09", "bis": "22:44" },
-            { "zugnummer": "55715", "strecke": "E - W", "von": "23:21", "bis": "23:58" }
-          ]
-        }
-      ],
-      "zugzeiten": {
-        "55675": { "1111100": { "W_ab": "03:48", "F_an": "04:36" } },
-        "55676": { "1111100": { "W_ab": "04:28", "E_an": "05:04" }, "0000010": { "W_ab": "04:28", "E_an": "05:04" } },
-        "55677": { "1111100": { "W_ab": "05:02", "F_an": "05:51" }, "0000010": { "W_ab": "05:02", "F_an": "05:51" } },
-        "55678": { "1111111": { "W_ab": "05:04", "E_an": "05:44" } },
-        "55679": { "1111100": { "E_ab": "05:21", "F_an": "06:51" }, "0000010": { "E_ab": "05:21", "F_an": "06:51" }, "0000001": { "E_ab": "05:21", "F_an": "06:51" } },
-        "55680": { "1111100": { "F_ab": "05:06", "E_an": "06:44" }, "0000011": { "W_ab": "06:04", "E_an": "06:44" } },
-        "55681": { "1111111": { "E_ab": "06:21", "F_an": "07:50" } },
-        "55682": { "1111100": { "F_ab": "06:09", "E_an": "07:44" }, "0000010": { "F_ab": "06:09", "E_an": "07:44" }, "0000001": { "W_ab": "07:04", "E_an": "07:44" } },
-        "55683": { "1111111": { "E_ab": "07:21", "F_an": "08:50" } },
-        "55684": { "1111111": { "F_ab": "07:09", "E_an": "08:44" } },
-        "55685": { "1111111": { "E_ab": "08:21", "F_an": "09:50" } },
-        "55686": { "1111111": { "F_ab": "08:09", "E_an": "09:44" } },
-        "55687": { "1111111": { "E_ab": "09:21", "F_an": "10:50" } },
-        "55688": { "1111111": { "F_ab": "09:09", "E_an": "10:44" } },
-        "55689": { "1111111": { "E_ab": "10:21", "F_an": "11:50" } },
-        "55690": { "1111111": { "F_ab": "10:09", "E_an": "11:44" } },
-        "55691": { "1111111": { "E_ab": "11:21", "F_an": "12:50" } },
-        "55692": { "1111111": { "F_ab": "11:09", "E_an": "12:44" } },
-        "55693": { "1111100": { "E_ab": "12:21", "W_an": "12:58", "W_ab": "13:02", "F_an": "13:50" }, "0000010": { "E_ab": "12:21", "W_an": "12:58", "W_ab": "13:02", "F_an": "13:50" }, "0000001": { "E_ab": "12:21", "W_an": "12:58", "W_ab": "13:02", "F_an": "13:50" } },
-        "55694": { "1111100": { "W_ab": "13:04", "E_an": "13:44", "E_ab": "12:09", "W_an": "13:00" }, "0000010": { "W_ab": "13:04", "E_an": "13:44", "E_ab": "12:09", "W_an": "13:00" }, "0000001": { "W_ab": "13:04", "E_an": "13:44", "E_ab": "12:09", "W_an": "13:00" } },
-        "55695": { "1111111": { "E_ab": "13:21", "W_an": "13:58", "W_ab": "14:02", "F_an": "14:50" } },
-        "55696": { "1111000": { "W_ab": "14:04", "E_an": "14:44", "F_ab": "13:09", "W_an": "14:00" }, "0000100": { "W_ab": "14:04", "E_an": "14:44", "F_ab": "13:09", "W_an": "14:00" }, "0000010": { "F_ab": "13:09", "E_an": "14:44" }, "0000001": { "W_ab": "14:04", "E_an": "14:44", "F_ab": "13:09", "W_an": "14:00" } },
-        "55697": { "1111111": { "E_ab": "14:21", "F_an": "15:50" } },
-        "55698": { "1111111": { "F_ab": "14:09", "E_an": "15:44" } },
-        "55699": { "1111100": { "E_ab": "15:21", "F_an": "16:50" }, "0000010": { "E_ab": "15:21", "W_an": "15:58", "W_ab": "16:05", "F_an": "16:50" }, "0000001": { "E_ab": "15:21", "F_an": "16:50" } },
-        "55700": { "1111111": { "F_ab": "15:09", "E_an": "16:44" } },
-        "55701": { "1111111": { "E_ab": "16:21", "F_an": "17:50" } },
-        "55702": { "1111111": { "F_ab": "16:09", "E_an": "17:44" } },
-        "55703": { "1111111": { "E_ab": "17:21", "F_an": "18:50" } },
-        "55704": { "1111111": { "F_ab": "17:09", "E_an": "18:44" } },
-        "55705": { "1111111": { "E_ab": "18:21", "F_an": "19:50" } },
-        "55706": { "1111111": { "F_ab": "18:09", "E_an": "19:44" } },
-        "55707": { "1111000": { "E_ab": "19:21", "F_an": "20:50" }, "0000100": { "W_ab": "20:02", "F_an": "20:50", "E_ab": "19:21", "W_an": "19:58" }, "0000011": { "E_ab": "19:21", "F_an": "20:50" } },
-        "55708": { "1111111": { "F_ab": "19:09", "E_an": "20:44" } },
-        "55709": { "1111111": { "E_ab": "20:21", "W_an": "20:58" } },
-        "55710": { "1111110": { "F_ab": "20:09", "E_an": "21:44" } },
-        "55711": { "1111111": { "E_ab": "21:21", "F_an": "22:50" } },
-        "55712": { "1111111": { "F_ab": "21:09", "E_an": "22:44" } },
-        "55713": { "1111111": { "E_ab": "22:21", "W_an": "22:58" } },
-        "55714": { "1111100": { "F_ab": "23:09", "W_an": "00:00" }, "0000110": { "F_ab": "23:09", "W_an": "00:00", "W_ab": "00:04", "E_an": "00:44" }, "0000001": { "F_ab": "23:09", "W_an": "00:00" } },
-        "55715": { "1111111": { "E_ab": "23:21", "W_an": "23:58" } },
-        "55717": { "0000110": { "E_ab": "01:21", "W_an": "01:58" } }
+      {
+        "schichtnummer": "52001",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
+        "beginn": "03:37",
+        "ende": "14:17",
+        "hinweis": "KT mitnehmen; ggf. Fz.-T. (nach 55651); KT an 52008",
+        "leistungen": [
+          { "zugnummer": "55651", "strecke": "W - F", "von": "03:48", "bis": "04:36" },
+          { "zugnummer": "55654", "strecke": "F - E", "von": "05:06", "bis": "06:47" },
+          { "zugnummer": "55659", "strecke": "E - F", "von": "07:21", "bis": "08:48" },
+          { "zugnummer": "55662", "strecke": "F - E", "von": "09:08", "bis": "10:47" },
+          { "zugnummer": "55667", "strecke": "E - F", "von": "11:21", "bis": "12:48" },
+          { "zugnummer": "55670", "strecke": "F - W", "von": "13:08", "bis": "14:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52008",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
+        "beginn": "13:50",
+        "ende": "00:11",
+        "hinweis": "KT von 52001; KT ablegen",
+        "leistungen": [
+          { "zugnummer": "55670", "strecke": "W - E", "von": "14:04", "bis": "14:47" },
+          { "zugnummer": "55675", "strecke": "E - F", "von": "15:21", "bis": "16:48" },
+          { "zugnummer": "55678", "strecke": "F - E", "von": "17:08", "bis": "18:47" },
+          { "zugnummer": "55683", "strecke": "E - F", "von": "19:21", "bis": "20:48" },
+          { "zugnummer": "55686", "strecke": "F - E", "von": "21:08", "bis": "22:47" },
+          { "zugnummer": "55691", "strecke": "E - W", "von": "23:21", "bis": "23:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52003",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do"],
+        "beginn": "03:53",
+        "ende": "14:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55650", "strecke": "W - E", "von": "04:04", "bis": "04:41" },
+          { "zugnummer": "55655", "strecke": "E - F", "von": "05:21", "bis": "06:48" },
+          { "zugnummer": "55658", "strecke": "F - E", "von": "07:08", "bis": "08:47" },
+          { "zugnummer": "55663", "strecke": "E - F", "von": "09:21", "bis": "10:48" },
+          { "zugnummer": "55666", "strecke": "F - E", "von": "11:08", "bis": "12:47" },
+          { "zugnummer": "55671", "strecke": "E - W", "von": "13:21", "bis": "13:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52006",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do"],
+        "beginn": "13:51",
+        "ende": "00:14",
+        "hinweis": "ggf. Fz.-T. (nach 55674)",
+        "leistungen": [
+          { "zugnummer": "55671", "strecke": "W - F", "von": "14:02", "bis": "14:48" },
+          { "zugnummer": "55674", "strecke": "F - E", "von": "15:08", "bis": "16:47" },
+          { "zugnummer": "55679", "strecke": "E - F", "von": "17:21", "bis": "18:48" },
+          { "zugnummer": "55682", "strecke": "F - E", "von": "19:08", "bis": "20:47" },
+          { "zugnummer": "55687", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
+          { "zugnummer": "55688", "strecke": "F - W", "von": "23:11", "bis": "00:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52005",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
+        "beginn": "04:46",
+        "ende": "13:16",
+        "hinweis": "Post W (vor 55653); Post F (nach 55661); Post W (nach 55669)",
+        "leistungen": [
+          { "zugnummer": "55653", "strecke": "W - F", "von": "05:02", "bis": "05:48" },
+          { "zugnummer": "55656", "strecke": "F - E", "von": "06:09", "bis": "07:47" },
+          { "zugnummer": "55661", "strecke": "E - F", "von": "08:21", "bis": "09:48" },
+          { "zugnummer": "55664", "strecke": "F - E", "von": "10:08", "bis": "11:47" },
+          { "zugnummer": "55669", "strecke": "E - W", "von": "12:21", "bis": "12:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52002",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
+        "beginn": "12:51",
+        "ende": "21:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55669", "strecke": "W - F", "von": "13:02", "bis": "13:48" },
+          { "zugnummer": "55672", "strecke": "F - E", "von": "14:08", "bis": "15:47" },
+          { "zugnummer": "55677", "strecke": "E - F", "von": "16:21", "bis": "17:48" },
+          { "zugnummer": "55680", "strecke": "F - E", "von": "18:08", "bis": "19:47" },
+          { "zugnummer": "55685", "strecke": "E - W", "von": "20:21", "bis": "20:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52007",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
+        "beginn": "04:53",
+        "ende": "13:14",
+        "hinweis": "ggf. Fz.-T. (nach 55660)",
+        "leistungen": [
+          { "zugnummer": "55652", "strecke": "W - E", "von": "05:04", "bis": "05:47" },
+          { "zugnummer": "55657", "strecke": "E - F", "von": "06:21", "bis": "07:48" },
+          { "zugnummer": "55660", "strecke": "F - E", "von": "08:08", "bis": "09:47" },
+          { "zugnummer": "55665", "strecke": "E - F", "von": "10:21", "bis": "11:48" },
+          { "zugnummer": "55668", "strecke": "F - W", "von": "12:08", "bis": "13:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52004",
+        "verkehrstage": ["Mo", "Di", "Mi", "Do", "Fr"],
+        "beginn": "12:53",
+        "ende": "23:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55668", "strecke": "W - E", "von": "13:04", "bis": "13:47" },
+          { "zugnummer": "55673", "strecke": "E - F", "von": "14:21", "bis": "15:48" },
+          { "zugnummer": "55676", "strecke": "F - E", "von": "16:08", "bis": "17:47" },
+          { "zugnummer": "55681", "strecke": "E - F", "von": "18:21", "bis": "19:48" },
+          { "zugnummer": "55684", "strecke": "F - E", "von": "20:08", "bis": "21:47" },
+          { "zugnummer": "55689", "strecke": "E - W", "von": "22:21", "bis": "22:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52053",
+        "verkehrstage": ["Fr"],
+        "beginn": "03:53",
+        "ende": "10:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55650", "strecke": "W - E", "von": "04:04", "bis": "04:41" },
+          { "zugnummer": "55655", "strecke": "E - F", "von": "05:21", "bis": "06:48" },
+          { "zugnummer": "55658", "strecke": "F - E", "von": "07:08", "bis": "08:47" },
+          { "zugnummer": "55663", "strecke": "E - W", "von": "09:21", "bis": "09:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52056",
+        "verkehrstage": ["Fr"],
+        "beginn": "09:51",
+        "ende": "18:11",
+        "hinweis": "ggf. Fz.-T. (nach 55674)",
+        "leistungen": [
+          { "zugnummer": "55663", "strecke": "W - F", "von": "10:02", "bis": "10:48" },
+          { "zugnummer": "55666", "strecke": "F - E", "von": "11:08", "bis": "12:47" },
+          { "zugnummer": "55671", "strecke": "E - F", "von": "13:21", "bis": "14:48" },
+          { "zugnummer": "55674", "strecke": "F - E", "von": "15:08", "bis": "16:47" },
+          { "zugnummer": "55679", "strecke": "E - W", "von": "17:21", "bis": "17:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52050",
+        "verkehrstage": ["Fr"],
+        "beginn": "17:51",
+        "ende": "02:12",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55679", "strecke": "W - F", "von": "18:02", "bis": "18:48" },
+          { "zugnummer": "55682", "strecke": "F - E", "von": "19:08", "bis": "20:47" },
+          { "zugnummer": "55687", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
+          { "zugnummer": "55688", "strecke": "F - E", "von": "23:11", "bis": "00:47" },
+          { "zugnummer": "55693", "strecke": "E - W", "von": "01:21", "bis": "01:58" }
+        ]
+      },
+      {
+        "schichtnummer": "52063",
+        "verkehrstage": ["Sa"],
+        "beginn": "03:53",
+        "ende": "10:11",
+        "hinweis": "KT mitnehmen; KT ablegen",
+        "leistungen": [
+          { "zugnummer": "55650", "strecke": "W - E", "von": "04:04", "bis": "04:41" },
+          { "zugnummer": "55655", "strecke": "E - F", "von": "05:21", "bis": "06:48" },
+          { "zugnummer": "55658", "strecke": "F - E", "von": "07:08", "bis": "08:47" },
+          { "zugnummer": "55663", "strecke": "E - W", "von": "09:21", "bis": "09:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52065",
+        "verkehrstage": ["Sa"],
+        "beginn": "04:51",
+        "ende": "13:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55653", "strecke": "W - F", "von": "05:02", "bis": "05:48" },
+          { "zugnummer": "55656", "strecke": "F - E", "von": "06:09", "bis": "07:47" },
+          { "zugnummer": "55661", "strecke": "E - F", "von": "08:21", "bis": "09:48" },
+          { "zugnummer": "55664", "strecke": "F - E", "von": "10:08", "bis": "11:47" },
+          { "zugnummer": "55669", "strecke": "E - W", "von": "12:21", "bis": "12:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52067",
+        "verkehrstage": ["Sa"],
+        "beginn": "04:53",
+        "ende": "13:14",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55652", "strecke": "W - E", "von": "05:04", "bis": "05:47" },
+          { "zugnummer": "55657", "strecke": "E - F", "von": "06:21", "bis": "07:48" },
+          { "zugnummer": "55660", "strecke": "F - E", "von": "08:08", "bis": "09:47" },
+          { "zugnummer": "55665", "strecke": "E - F", "von": "10:21", "bis": "11:48" },
+          { "zugnummer": "55668", "strecke": "F - W", "von": "12:08", "bis": "13:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52061",
+        "verkehrstage": ["Sa"],
+        "beginn": "05:53",
+        "ende": "14:14",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55654", "strecke": "W - E", "von": "06:04", "bis": "06:47" },
+          { "zugnummer": "55659", "strecke": "E - F", "von": "07:21", "bis": "08:48" },
+          { "zugnummer": "55662", "strecke": "F - E", "von": "09:08", "bis": "10:47" },
+          { "zugnummer": "55667", "strecke": "E - F", "von": "11:21", "bis": "12:48" },
+          { "zugnummer": "55670", "strecke": "F - W", "von": "13:08", "bis": "14:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52066",
+        "verkehrstage": ["Sa"],
+        "beginn": "09:51",
+        "ende": "18:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55663", "strecke": "W - F", "von": "10:02", "bis": "10:48" },
+          { "zugnummer": "55666", "strecke": "F - E", "von": "11:08", "bis": "12:47" },
+          { "zugnummer": "55671", "strecke": "E - F", "von": "13:21", "bis": "14:48" },
+          { "zugnummer": "55674", "strecke": "F - E", "von": "15:08", "bis": "16:47" },
+          { "zugnummer": "55679", "strecke": "E - W", "von": "17:21", "bis": "17:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52062",
+        "verkehrstage": ["Sa"],
+        "beginn": "12:51",
+        "ende": "21:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55669", "strecke": "W - F", "von": "13:02", "bis": "13:48" },
+          { "zugnummer": "55672", "strecke": "F - E", "von": "14:08", "bis": "15:47" },
+          { "zugnummer": "55677", "strecke": "E - F", "von": "16:21", "bis": "17:48" },
+          { "zugnummer": "55680", "strecke": "F - E", "von": "18:08", "bis": "19:47" },
+          { "zugnummer": "55685", "strecke": "E - W", "von": "20:21", "bis": "20:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52064",
+        "verkehrstage": ["Sa"],
+        "beginn": "12:53",
+        "ende": "23:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55668", "strecke": "W - E", "von": "13:04", "bis": "13:47" },
+          { "zugnummer": "55673", "strecke": "E - F", "von": "14:21", "bis": "15:48" },
+          { "zugnummer": "55676", "strecke": "F - E", "von": "16:08", "bis": "17:47" },
+          { "zugnummer": "55681", "strecke": "E - F", "von": "18:21", "bis": "19:48" },
+          { "zugnummer": "55684", "strecke": "F - E", "von": "20:08", "bis": "21:47" },
+          { "zugnummer": "55689", "strecke": "E - W", "von": "22:21", "bis": "22:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52068",
+        "verkehrstage": ["Sa"],
+        "beginn": "13:53",
+        "ende": "00:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55670", "strecke": "W - E", "von": "14:04", "bis": "14:47" },
+          { "zugnummer": "55675", "strecke": "E - F", "von": "15:21", "bis": "16:48" },
+          { "zugnummer": "55678", "strecke": "F - E", "von": "17:08", "bis": "18:47" },
+          { "zugnummer": "55683", "strecke": "E - F", "von": "19:21", "bis": "20:48" },
+          { "zugnummer": "55686", "strecke": "F - E", "von": "21:08", "bis": "22:47" },
+          { "zugnummer": "55691", "strecke": "E - W", "von": "23:21", "bis": "23:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52060",
+        "verkehrstage": ["Sa"],
+        "beginn": "17:51",
+        "ende": "02:12",
+        "hinweis": "KT mitnehmen; KT ablegen",
+        "leistungen": [
+          { "zugnummer": "55679", "strecke": "W - F", "von": "18:02", "bis": "18:48" },
+          { "zugnummer": "55682", "strecke": "F - E", "von": "19:08", "bis": "20:47" },
+          { "zugnummer": "55687", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
+          { "zugnummer": "55688", "strecke": "F - E", "von": "23:11", "bis": "00:47" },
+          { "zugnummer": "55693", "strecke": "E - W", "von": "01:21", "bis": "01:58" }
+        ]
+      },
+      {
+        "schichtnummer": "52077",
+        "verkehrstage": ["So"],
+        "beginn": "04:53",
+        "ende": "13:14",
+        "hinweis": "KT mitnehmen; KT ablegen",
+        "leistungen": [
+          { "zugnummer": "55652", "strecke": "W - E", "von": "05:04", "bis": "05:47" },
+          { "zugnummer": "55657", "strecke": "E - F", "von": "06:21", "bis": "07:48" },
+          { "zugnummer": "55660", "strecke": "F - E", "von": "08:08", "bis": "09:47" },
+          { "zugnummer": "55665", "strecke": "E - F", "von": "10:21", "bis": "11:48" },
+          { "zugnummer": "55668", "strecke": "F - W", "von": "12:08", "bis": "13:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52073",
+        "verkehrstage": ["So"],
+        "beginn": "05:51",
+        "ende": "14:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55655", "strecke": "W - F", "von": "06:02", "bis": "06:48" },
+          { "zugnummer": "55658", "strecke": "F - E", "von": "07:08", "bis": "08:47" },
+          { "zugnummer": "55663", "strecke": "E - F", "von": "09:21", "bis": "10:48" },
+          { "zugnummer": "55666", "strecke": "F - E", "von": "11:08", "bis": "12:47" },
+          { "zugnummer": "55671", "strecke": "E - W", "von": "13:21", "bis": "13:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52071",
+        "verkehrstage": ["So"],
+        "beginn": "05:53",
+        "ende": "14:14",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55654", "strecke": "W - E", "von": "06:04", "bis": "06:47" },
+          { "zugnummer": "55659", "strecke": "E - F", "von": "07:21", "bis": "08:48" },
+          { "zugnummer": "55662", "strecke": "F - E", "von": "09:08", "bis": "10:47" },
+          { "zugnummer": "55667", "strecke": "E - F", "von": "11:21", "bis": "12:48" },
+          { "zugnummer": "55670", "strecke": "F - W", "von": "13:08", "bis": "14:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52075",
+        "verkehrstage": ["So"],
+        "beginn": "06:53",
+        "ende": "13:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55656", "strecke": "W - E", "von": "07:04", "bis": "07:47" },
+          { "zugnummer": "55661", "strecke": "E - F", "von": "08:21", "bis": "09:48" },
+          { "zugnummer": "55664", "strecke": "F - E", "von": "10:08", "bis": "11:47" },
+          { "zugnummer": "55669", "strecke": "E - W", "von": "12:21", "bis": "12:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52072",
+        "verkehrstage": ["So"],
+        "beginn": "12:51",
+        "ende": "21:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55669", "strecke": "W - F", "von": "13:02", "bis": "13:48" },
+          { "zugnummer": "55672", "strecke": "F - E", "von": "14:08", "bis": "15:47" },
+          { "zugnummer": "55677", "strecke": "E - F", "von": "16:21", "bis": "17:48" },
+          { "zugnummer": "55680", "strecke": "F - E", "von": "18:08", "bis": "19:47" },
+          { "zugnummer": "55685", "strecke": "E - W", "von": "20:21", "bis": "20:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52074",
+        "verkehrstage": ["So"],
+        "beginn": "12:53",
+        "ende": "23:11",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55668", "strecke": "W - E", "von": "13:04", "bis": "13:47" },
+          { "zugnummer": "55673", "strecke": "E - F", "von": "14:21", "bis": "15:48" },
+          { "zugnummer": "55676", "strecke": "F - E", "von": "16:08", "bis": "17:47" },
+          { "zugnummer": "55681", "strecke": "E - F", "von": "18:21", "bis": "19:48" },
+          { "zugnummer": "55684", "strecke": "F - E", "von": "20:08", "bis": "21:47" },
+          { "zugnummer": "55689", "strecke": "E - W", "von": "22:21", "bis": "22:57" }
+        ]
+      },
+      {
+        "schichtnummer": "52076",
+        "verkehrstage": ["So"],
+        "beginn": "13:51",
+        "ende": "00:14",
+        "hinweis": null,
+        "leistungen": [
+          { "zugnummer": "55671", "strecke": "W - F", "von": "14:02", "bis": "14:48" },
+          { "zugnummer": "55674", "strecke": "F - E", "von": "15:08", "bis": "16:47" },
+          { "zugnummer": "55679", "strecke": "E - F", "von": "17:21", "bis": "18:48" },
+          { "zugnummer": "55682", "strecke": "F - E", "von": "19:08", "bis": "20:47" },
+          { "zugnummer": "55687", "strecke": "E - F", "von": "21:21", "bis": "22:50" },
+          { "zugnummer": "55688", "strecke": "F - W", "von": "23:11", "bis": "00:00" }
+        ]
+      },
+      {
+        "schichtnummer": "52078",
+        "verkehrstage": ["So"],
+        "beginn": "13:53",
+        "ende": "00:11",
+        "hinweis": "KT mitnehmen; KT ablegen",
+        "leistungen": [
+          { "zugnummer": "55670", "strecke": "W - E", "von": "14:04", "bis": "14:47" },
+          { "zugnummer": "55675", "strecke": "E - F", "von": "15:21", "bis": "16:48" },
+          { "zugnummer": "55678", "strecke": "F - E", "von": "17:08", "bis": "18:47" },
+          { "zugnummer": "55683", "strecke": "E - F", "von": "19:21", "bis": "20:48" },
+          { "zugnummer": "55686", "strecke": "F - E", "von": "21:08", "bis": "22:47" },
+          { "zugnummer": "55691", "strecke": "E - W", "von": "23:21", "bis": "23:57" }
+        ]
       }
-    };
+    ];
+    
+    
 
     let activeDate = new Date().toISOString().split('T')[0];
     document.getElementById('datePicker').value = activeDate;
